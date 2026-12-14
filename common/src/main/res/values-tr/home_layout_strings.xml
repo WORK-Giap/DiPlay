@@ -1,4 +1,6 @@
 <resources>
     <string name="settings_force_full_settings">Tam Ayarlar düzenini zorla</string>
     <string name="settings_force_full_settings_hint">Yatay modda kategori kenar çubuğu olan tam Ayarlar düzenini, dikey modda ise otomatik düzeni kullanır. Ana ekranı veya CarPlay\'i değiştirmez.</string>
+    <string name="settings_lock_landscape">Yatay modda kilitle</string>
+    <string name="settings_lock_landscape_description">Ekran dik dursa veya otomatik döndürme kapalı olsa bile DiPlay ve CarPlay\'i yatay modda tutar. Ekran döndüğünde CarPlay yeniden bağlanabilir.</string>
 </resources>

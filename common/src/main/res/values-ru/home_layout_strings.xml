@@ -1,4 +1,6 @@
 <resources>
     <string name="settings_force_full_settings">Всегда полный макет настроек</string>
     <string name="settings_force_full_settings_hint">Полный макет настроек с боковой панелью только в альбомной ориентации, в портретной используется автоматический макет. Не меняет главный экран или CarPlay.</string>
+    <string name="settings_lock_landscape">Закрепить альбомную ориентацию</string>
+    <string name="settings_lock_landscape_description">DiPlay и CarPlay остаются в альбомной ориентации, даже если экран стоит вертикально или автоповорот выключен. При повороте экрана CarPlay может переподключиться.</string>
 </resources>

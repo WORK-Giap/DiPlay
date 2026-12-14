@@ -1,4 +1,6 @@
 <resources>
     <string name="settings_force_full_settings">强制使用完整设置页面布局</string>
     <string name="settings_force_full_settings_hint">仅在横向使用含分类侧栏的完整设置页面布局，纵向恢复自动适配。不影响主屏幕或 CarPlay。</string>
+    <string name="settings_lock_landscape">锁定横屏</string>
+    <string name="settings_lock_landscape_description">即使屏幕竖放或自动旋转已关闭，也让 DiPlay 和 CarPlay 保持横屏。屏幕旋转时 CarPlay 可能会重新连接。</string>
 </resources>

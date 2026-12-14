@@ -2,4 +2,6 @@
 <resources>
     <string name="settings_force_full_settings">Forza il layout completo delle Impostazioni</string>
     <string name="settings_force_full_settings_hint">Usa il layout completo delle Impostazioni con una barra laterale delle categorie in orizzontale e il layout automatico in verticale. Non modifica la schermata Home né CarPlay.</string>
+    <string name="settings_lock_landscape">Blocca in orizzontale</string>
+    <string name="settings_lock_landscape_description">Mantiene DiPlay e CarPlay in orizzontale, anche quando lo schermo è in verticale o la rotazione automatica è disattivata. CarPlay può riconnettersi quando lo schermo ruota.</string>
 </resources>

@@ -1,4 +1,6 @@
 <resources>
     <string name="settings_force_full_settings">فرض تخطيط الإعدادات الكامل</string>
     <string name="settings_force_full_settings_hint">استخدام تخطيط الإعدادات الكامل مع شريط الفئات في الوضع الأفقي فقط، مع العودة إلى التخطيط التلقائي في الوضع العمودي. لا يغيّر الشاشة الرئيسية أو CarPlay.</string>
+    <string name="settings_lock_landscape">قفل الوضع الأفقي</string>
+    <string name="settings_lock_landscape_description">يُبقي DiPlay وCarPlay في الوضع الأفقي، حتى عندما تكون الشاشة عمودية أو يكون التدوير التلقائي متوقفًا. قد يعيد CarPlay الاتصال عند تدوير الشاشة.</string>
 </resources>

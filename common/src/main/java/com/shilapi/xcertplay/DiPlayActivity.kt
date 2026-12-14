@@ -375,6 +375,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        LandscapeLock.apply(this)
         // Back on the home page finishes this activity while the session runs on, so the icon lands here.
         if (savedInstanceState == null && isLauncherIntent(intent) && CarPlayBackgroundSession.hasSession()) {
             openProjection(); finish(); return
@@ -522,6 +523,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     override fun onResume() {
         super.onResume()
+        LandscapeLock.apply(this)
         WheelKeyService.restoreIfNeeded(this)
         applyFullscreenMode()
         // Returning from another activity can bring the head unit's own density back.
@@ -1921,6 +1923,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             )
             frameRateControl(card)
             carPlayDockControl(card)
+            toggle(card, getString(R.string.settings_lock_landscape),
+                getString(R.string.settings_lock_landscape_description), LandscapeLock.enabled(this)) {
+                AirPlayPersistence.saveLockLandscape(this, it)
+                LandscapeLock.apply(this)
+            }
             addSystemBarControls(
                 hideTopBar = AirPlayPersistence.loadHideTopBar(this),
                 hideBottomBar = AirPlayPersistence.loadHideBottomBar(this),
