@@ -52,6 +52,7 @@ import android.view.SurfaceView
 import android.view.TextureView
 import android.view.ViewConfiguration
 import android.view.ViewTreeObserver
+import android.view.WindowManager
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -558,6 +559,9 @@ open class CarPlayHostActivity : ComponentActivity() {
     private var hideBottomBar = true
     private var temporarySystemBarsEnabled = false
     private var temporarySystemBarsVisible = false
+    private var guardEdgeSwipes = false
+    private val edgeSwipeGuard = EdgeSwipeGuard()
+    private var windowFocused = false
     private val hideTemporarySystemBars = Runnable {
         temporarySystemBarsVisible = false
         applyFullscreenMode()
@@ -902,6 +906,8 @@ open class CarPlayHostActivity : ComponentActivity() {
         loadPersistedSettings()
         locationPermissionAvailable = hasFineLocationPermission()
         setContentView(buildContentView())
+        @Suppress("DEPRECATION")
+        window.decorView.setOnSystemUiVisibilityChangeListener(::onSystemBarsChanged)
         applyFullscreenMode()
         onBackPressedDispatcher.addCallback(
             this,
@@ -979,6 +985,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         hideTopBar = AirPlayPersistence.loadHideTopBar(this)
         hideBottomBar = AirPlayPersistence.loadHideBottomBar(this)
         temporarySystemBarsEnabled = AirPlayPersistence.loadTemporarySystemBars(this)
+        guardEdgeSwipes = AirPlayPersistence.loadGuardEdgeSwipes(this)
         harmanFullscreenEnabled = AirPlayPersistence.loadHarmanFullscreen(this)
         safeAreaDrawOutside = AirPlayPersistence.loadSafeAreaDrawOutside(this)
         mainDisplayDisableSafeArea = AirPlayPersistence.loadMainDisplayDisableSafeArea(this)
@@ -1287,6 +1294,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         }
         if (!menuOpen) gestureFingerCount = AirPlayPersistence.loadSettingsGestureFingers(this)
         if (!menuOpen) temporarySystemBarsEnabled = AirPlayPersistence.loadTemporarySystemBars(this)
+        guardEdgeSwipes = AirPlayPersistence.loadGuardEdgeSwipes(this)
         settingsGestureHint?.text = settingsGestureHintText()
         ensureClusterPresentation()
         AirPlayPersistence.overlaySettingsListener = { runOnUiThread { applyClusterTurnOverlay() } }
@@ -1856,6 +1864,7 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        windowFocused = hasFocus
         if (hasFocus) {
             refreshConfiguration(source = ThemeModeDiagnostics.Source.WINDOW_FOCUS)
             applyFullscreenMode()
@@ -6925,6 +6934,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         val hideTop = hideTopBar && !multiWindow
         val hideBottom = hideBottomBar && !multiWindow
         WindowCompat.setDecorFitsSystemWindows(window, !(hideTop && hideBottom))
+        keepClearOfCutout(hideTop)
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         val peek = temporarySystemBarsVisible && !multiWindow && !harmanFullscreenEnabled
         if (hideTop && !peek) {
@@ -6937,8 +6947,35 @@ open class CarPlayHostActivity : ComponentActivity() {
         } else {
             controller.show(WindowInsetsCompat.Type.navigationBars())
         }
-        controller.systemBarsBehavior =
-            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        // Transient bars lie over CarPlay for some seconds, and Android tells nobody. The guard needs the other
+        // kind: DiPlay hears of those and can hide them at once.
+        controller.systemBarsBehavior = if (guardEdgeSwipes) WindowInsetsControllerCompat.BEHAVIOR_DEFAULT
+            else WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    }
+
+    /**
+     * By default Android lets the window into the camera cutout only while the status bar is shown. A status bar
+     * that comes back for a moment would then make the window taller, and the new size would reconnect CarPlay.
+     */
+    private fun keepClearOfCutout(statusBarHidden: Boolean) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+        val mode = if (statusBarHidden) WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER
+            else WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT
+        val attributes = window.attributes
+        if (attributes.layoutInDisplayCutoutMode == mode) return
+        attributes.layoutInDisplayCutoutMode = mode
+        window.attributes = attributes
+    }
+
+    /** With [guardEdgeSwipes], hides the bars that a swipe brought back, until the driver swipes twice in a row. */
+    @Suppress("DEPRECATION")
+    private fun onSystemBarsChanged(visibility: Int) {
+        if (!guardEdgeSwipes || temporarySystemBarsVisible || harmanFullscreenEnabled || isMultiWindowActive() ||
+            !windowFocused) return
+        val topBack = hideTopBar && visibility and View.SYSTEM_UI_FLAG_FULLSCREEN == 0
+        val bottomBack = hideBottomBar && visibility and View.SYSTEM_UI_FLAG_HIDE_NAVIGATION == 0
+        if (!topBack && !bottomBack) return
+        if (edgeSwipeGuard.swiped(SystemClock.elapsedRealtime())) revealSystemBars() else applyFullscreenMode()
     }
 
     /** Temporary reveal without persisting bar visibility or changing AirPlay's negotiated size. */
@@ -6947,11 +6984,15 @@ open class CarPlayHostActivity : ComponentActivity() {
             harmanFullscreenEnabled || isMultiWindowActive() || (!hideTopBar && !hideBottomBar)) {
             return false
         }
+        revealSystemBars()
+        return true
+    }
+
+    private fun revealSystemBars() {
         mainHandler.removeCallbacks(hideTemporarySystemBars)
         temporarySystemBarsVisible = true
         applyFullscreenMode()
         mainHandler.postDelayed(hideTemporarySystemBars, 5_000L)
-        return true
     }
 
     private fun cancelTemporarySystemBars() {

@@ -1952,6 +1952,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             ) { label, checked, onChanged ->
                 toggle(card, getString(label), getString(R.string.hide_the_car_s_system_bars_while_carplay_is_open), checked, save = onChanged)
             }
+            toggle(card, getString(R.string.settings_guard_edge_swipes), getString(R.string.settings_guard_edge_swipes_description),
+                AirPlayPersistence.loadGuardEdgeSwipes(this)) {
+                AirPlayPersistence.saveGuardEdgeSwipes(this, it)
+            }
             toggle(card, getString(R.string.adapt_pip_resolution), getString(R.string.adapt_pip_resolution_description), AirPlayPersistence.loadAdaptPipResolution(this)) {
                 AirPlayPersistence.saveAdaptPipResolution(this, it)
             }

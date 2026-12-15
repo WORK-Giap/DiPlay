@@ -37,7 +37,7 @@ object SettingsBackupCodec {
         "adb_cluster_activity_enabled", "platform21_cluster_enabled", "center_map_overlay", "center_map_auto_hide",
         "center_map_follows_dashboard", "settings_gesture_fingers", "display_width_physical_mm",
         "display_physical_size_basis", "right_hand_drive", "hide_top_bar", "hide_bottom_bar",
-        "temporary_system_bars",
+        "temporary_system_bars", "guard_edge_swipes",
         "harman_fullscreen", "carplay_same_task", "safe_area_draw_outside", "main_display_disable_safe_area",
         "black_corner_radius_dp",
         // lock_landscape is the older key of screen_orientation, still read when that one is missing.

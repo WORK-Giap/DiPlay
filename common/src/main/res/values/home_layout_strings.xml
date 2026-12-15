@@ -8,6 +8,8 @@
     <string name="settings_screen_orientation_description">Landscape or Portrait keeps DiPlay and CarPlay that way, even when the screen is turned or auto-rotate is off. With Follow sensor, CarPlay turns with the screen. CarPlay may reconnect when the screen turns.</string>
     <string name="settings_large_portrait_dock">Large dock in portrait</string>
     <string name="settings_large_portrait_dock_description">On a portrait screen, DiPlay shows CarPlay\'s dock at the bottom about 1.6 times bigger: Home at the left, the apps in the middle, the clock, signal and battery at the right. CarPlay above is squeezed a little to make room. Applies at once. Not with the dock on the driver\'s side, Smooth video or Direct video output.</string>
+    <string name="settings_guard_edge_swipes">Ignore single edge swipes</string>
+    <string name="settings_guard_edge_swipes_description">One swipe from the top or bottom edge no longer shows the hidden system bars over CarPlay. Swipe twice in a row to show them for 5 seconds. Applies at once. Android\'s own side and Home gestures still work: choose navigation buttons in Android\'s settings to turn them off.</string>
     <string name="settings_keep_high_performance">Keep High performance mode on (experimental)</string>
     <string name="settings_keep_high_performance_description">ColorOS turns High performance mode off at every restart. DiPlay turns it back on after each boot by opening the Battery screen for a moment. Needs the DiPlay High performance accessibility service. The phone uses more power and gets warmer.</string>
     <string name="settings_follow_car_power">Follow car power</string>

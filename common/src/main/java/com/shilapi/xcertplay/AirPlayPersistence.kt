@@ -122,6 +122,7 @@ object AirPlayPersistence {
     private const val KEY_HIDE_TOP_BAR = "hide_top_bar"
     private const val KEY_HIDE_BOTTOM_BAR = "hide_bottom_bar"
     private const val KEY_TEMPORARY_SYSTEM_BARS = "temporary_system_bars"
+    private const val KEY_GUARD_EDGE_SWIPES = "guard_edge_swipes"
     private const val KEY_HARMAN_FULLSCREEN = "harman_fullscreen"
     private const val KEY_CARPLAY_SAME_TASK = "carplay_same_task"
     private const val KEY_SAFE_AREA_DRAW_OUTSIDE = "safe_area_draw_outside"
@@ -1449,6 +1450,14 @@ object AirPlayPersistence {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
             .putBoolean(KEY_HIDE_BOTTOM_BAR, hide)
             .apply()
+    }
+
+    /** Whether one swipe from the top or bottom edge leaves hidden system bars hidden over CarPlay; see [EdgeSwipeGuard]. */
+    fun loadGuardEdgeSwipes(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_GUARD_EDGE_SWIPES, false)
+
+    fun saveGuardEdgeSwipes(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_GUARD_EDGE_SWIPES, enabled).apply()
     }
 
     /** Optional three-finger upward reveal; does not alter the saved bar visibility preference. */

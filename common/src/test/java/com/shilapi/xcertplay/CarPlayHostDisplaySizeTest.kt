@@ -7,6 +7,7 @@ import android.view.MotionEvent
 import android.view.Surface
 import android.view.TextureView
 import android.view.View
+import android.view.WindowManager
 import android.view.ViewGroup
 import android.widget.Switch
 import com.shilapi.xcertplay.airplay.*
@@ -286,6 +287,72 @@ class CarPlayHostDisplaySizeTest {
         assertWindowBars(true, true)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
         assertWindowBars(true, true)
+    }
+
+    @Suppress("DEPRECATION")
+    @Test fun withTheGuardOneEdgeSwipeLeavesTheBarsHiddenAndTwoInARowShowThemForFiveSeconds() {
+        val display = startSession()
+        setField("guardEdgeSwipes", true)
+        setField("windowFocused", true)
+        invoke("applyFullscreenMode")
+        val flags = activity.window.decorView.systemUiVisibility
+        assertEquals(0, flags and View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY)
+        assertTrue(flags and View.SYSTEM_UI_FLAG_IMMERSIVE != 0)
+
+        swipeBarsIntoView()
+        assertWindowBars(true, true)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(3))
+        swipeBarsIntoView()
+        assertWindowBars(true, true)
+
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+        swipeBarsIntoView()
+        assertWindowBars(false, false)
+        assertSame(display, getField("sessionDisplay"))
+        assertEquals(0, getField("restartGeneration"))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
+        assertWindowBars(true, true)
+    }
+
+    @Suppress("DEPRECATION")
+    @Test fun withoutTheGuardOrBehindAnotherWindowTheBarsAreLeftToAndroid() {
+        setField("windowFocused", true)
+        invoke("applyFullscreenMode")
+        assertTrue(activity.window.decorView.systemUiVisibility and View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY != 0)
+        swipeBarsIntoView()
+        assertWindowBars(false, false)
+
+        setField("guardEdgeSwipes", true)
+        setField("windowFocused", false)
+        invoke("applyFullscreenMode")
+        swipeBarsIntoView()
+        assertWindowBars(false, false)
+    }
+
+    @Test fun aHiddenStatusBarThatComesBackDoesNotLetTheWindowIntoTheCameraCutout() {
+        startSession()
+        invoke("applyFullscreenMode")
+        assertEquals(WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER,
+            activity.window.attributes.layoutInDisplayCutoutMode)
+        invoke("revealSystemBars")
+        assertWindowBars(false, false)
+        assertEquals(WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER,
+            activity.window.attributes.layoutInDisplayCutoutMode)
+
+        setField("hideTopBar", false)
+        invoke("applyFullscreenMode")
+        assertEquals(WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT,
+            activity.window.attributes.layoutInDisplayCutoutMode)
+    }
+
+    /** What Android does on a swipe from the edge: it takes the flags away and tells the window. */
+    @Suppress("DEPRECATION")
+    private fun swipeBarsIntoView() {
+        val decor = activity.window.decorView
+        decor.systemUiVisibility = decor.systemUiVisibility and
+            (View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION).inv()
+        activity.javaClass.getDeclaredMethod("onSystemBarsChanged", Int::class.javaPrimitiveType)
+            .apply { isAccessible = true }.invoke(activity, decor.systemUiVisibility)
     }
 
     @Test fun temporarySystemBarsRequireOptInHiddenBarsAndCompatibleMode() {
