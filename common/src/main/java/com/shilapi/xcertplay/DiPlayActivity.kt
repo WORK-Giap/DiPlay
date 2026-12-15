@@ -450,7 +450,11 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             initialLaunch = false
             startCarHotspotOnLaunch()
         }
-        handler.post { connect(if (bluetooth) true else DiPlayPreferences.autoConnectWireless(this)) }
+        handler.post {
+            // Power can drop again before this runs, as when the engine cranks.
+            if (!bluetooth && !CarPower.allowsAutoConnect(this)) return@post
+            connect(if (bluetooth) true else DiPlayPreferences.autoConnectWireless(this))
+        }
     }
     private fun consumeCarPowerIntent(intent: Intent): Boolean {
         val requested = intent.getStringExtra(CarPower.EXTRA_CONNECT) == CarPower.launchToken

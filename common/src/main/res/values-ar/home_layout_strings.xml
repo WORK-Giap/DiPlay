@@ -6,7 +6,7 @@
     <string name="settings_keep_high_performance">إبقاء وضع الأداء العالي قيد التشغيل (تجريبي)</string>
     <string name="settings_keep_high_performance_description">يوقف ColorOS وضع الأداء العالي عند كل إعادة تشغيل. يعيد DiPlay تشغيله بعد كل إقلاع بفتح شاشة البطارية للحظة. يتطلب خدمة إمكانية الوصول للأداء العالي في DiPlay. يستهلك الهاتف طاقة أكبر ويسخن أكثر.</string>
     <string name="settings_follow_car_power">اتباع طاقة السيارة</string>
-    <string name="settings_follow_car_power_description">لهاتف يُشحن فقط أثناء تشغيل السيارة. عند انقطاع الطاقة لمدة 5 ثوانٍ، ينهي DiPlay جلسة CarPlay ولا يتصل تلقائيًا حتى تعود الطاقة. بعد 10 ثوانٍ يطفئ الشاشة. عند عودة الطاقة، يفتح DiPlay ويتصل. يتطلب خدمة إمكانية الوصول للأداء العالي في DiPlay.</string>
+    <string name="settings_follow_car_power_description">لهاتف يُشحن فقط أثناء تشغيل السيارة. عند انقطاع الطاقة، ينهي DiPlay جلسة CarPlay فورًا ولا يتصل تلقائيًا حتى تعود الطاقة. بعد 10 ثوانٍ يطفئ الشاشة. عند عودة الطاقة، يفتح DiPlay ويتصل. يتطلب خدمة إمكانية الوصول للأداء العالي في DiPlay.</string>
     <string name="high_performance_keeper_label">DiPlay الأداء العالي</string>
     <string name="high_performance_keeper_desc">يعيد تشغيل وضع الأداء العالي في ColorOS بعد كل إقلاع. يقرأ شاشة البطارية فقط ويلمسها. ويبقي DiPlay قيد التشغيل لاتباع طاقة السيارة عند تفعيل هذا الإعداد.</string>
 </resources>

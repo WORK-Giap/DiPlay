@@ -6,7 +6,7 @@
     <string name="settings_keep_high_performance">Mantener el modo de alto rendimiento (experimental)</string>
     <string name="settings_keep_high_performance_description">ColorOS desactiva el modo de alto rendimiento en cada reinicio. DiPlay lo vuelve a activar tras cada arranque abriendo un momento la pantalla de Batería. Requiere el servicio de accesibilidad de alto rendimiento de DiPlay. El teléfono consume más energía y se calienta más.</string>
     <string name="settings_follow_car_power">Seguir la alimentación del coche</string>
-    <string name="settings_follow_car_power_description">Para un teléfono que solo se carga con el coche en marcha. Si la alimentación falta durante 5 segundos, DiPlay cierra CarPlay y no se conecta solo hasta que vuelva la alimentación. A los 10 segundos apaga la pantalla. Cuando vuelve la alimentación, DiPlay se abre y se conecta. Requiere el servicio de accesibilidad de alto rendimiento de DiPlay.</string>
+    <string name="settings_follow_car_power_description">Para un teléfono que solo se carga con el coche en marcha. Cuando se corta la alimentación, DiPlay cierra CarPlay al instante y no se conecta solo hasta que vuelva la alimentación. A los 10 segundos apaga la pantalla. Cuando vuelve la alimentación, DiPlay se abre y se conecta. Requiere el servicio de accesibilidad de alto rendimiento de DiPlay.</string>
     <string name="high_performance_keeper_label">DiPlay Alto rendimiento</string>
     <string name="high_performance_keeper_desc">Vuelve a activar el modo de alto rendimiento de ColorOS tras cada arranque. Solo lee y toca la pantalla de Batería. También mantiene DiPlay en marcha para seguir la alimentación del coche cuando ese ajuste está activado.</string>
 </resources>

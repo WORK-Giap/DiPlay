@@ -6,7 +6,7 @@
     <string name="settings_keep_high_performance">保持高效能模式（實驗性）</string>
     <string name="settings_keep_high_performance_description">ColorOS 每次重新啟動都會關閉高效能模式。DiPlay 會在每次開機後短暫開啟電池頁面並重新開啟它。需要啟用 DiPlay 高效能無障礙服務。手機耗電更多，發熱更明顯。</string>
     <string name="settings_follow_car_power">跟隨車輛電源</string>
-    <string name="settings_follow_car_power_description">適用於只在車輛運轉時充電的手機。斷電持續 5 秒後，DiPlay 會結束 CarPlay，並在恢復供電前不會自動連線。10 秒後關閉螢幕。恢復供電後，DiPlay 會開啟並連線。需要啟用 DiPlay 高效能無障礙服務。</string>
+    <string name="settings_follow_car_power_description">適用於只在車輛運轉時充電的手機。一旦斷電，DiPlay 會立即結束 CarPlay，並在恢復供電前不會自動連線。10 秒後關閉螢幕。恢復供電後，DiPlay 會開啟並連線。需要啟用 DiPlay 高效能無障礙服務。</string>
     <string name="high_performance_keeper_label">DiPlay 高效能</string>
     <string name="high_performance_keeper_desc">每次開機後重新開啟 ColorOS 高效能模式。只讀取並點擊電池頁面。開啟相應設定時，也會讓 DiPlay 保持執行以跟隨車輛電源。</string>
 </resources>

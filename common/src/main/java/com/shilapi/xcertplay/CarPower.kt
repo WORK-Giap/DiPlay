@@ -14,10 +14,9 @@ import android.util.Log
 /**
  * Treats external power as the car's ignition, for a phone that charges only while the car runs.
  *
- * When power stays off for [OFF_GRACE_MILLIS], DiPlay ends CarPlay, so the iPhone goes back to its own
- * speaker and screen, and DiPlay does not connect on its own until power returns. After
- * [SCREEN_OFF_MILLIS] the screen turns off. When power returns, DiPlay opens and connects. The grace
- * period rides out the short power cut while the engine cranks.
+ * When power is cut, DiPlay ends CarPlay at once, so the iPhone goes back to its own speaker and screen,
+ * and DiPlay does not connect on its own until power returns. After [SCREEN_OFF_MILLIS] the screen turns
+ * off. When power returns, DiPlay opens and connects, also after the short cut while the engine cranks.
  *
  * Android does not deliver power broadcasts to manifest receivers, so a running component must
  * [attach] this. The DiPlay High performance accessibility service keeps the process running for it,
@@ -33,19 +32,26 @@ internal object CarPower {
     @Volatile var screenOff: (() -> Boolean)? = null
 
     private const val TAG = "DiPlayCarPower"
-    private const val OFF_GRACE_MILLIS = 5_000L
     private const val SCREEN_OFF_MILLIS = 10_000L
+    /** One launch per power-on: DiPlay has no session yet between its launch and the connection start. */
     private const val RELAUNCH_GAP_MILLIS = 20_000L
 
     private val handler = Handler(Looper.getMainLooper())
     private var appContext: Context? = null
     private var lastLaunch = 0L
 
+    /**
+     * Follows the power broadcasts themselves. The sticky battery state can still say "plugged" when
+     * ACTION_POWER_DISCONNECTED arrives, so it only seeds this value.
+     */
+    @Volatile private var powered = true
+
     @Synchronized
     fun attach(context: Context) {
         if (appContext != null) return
         val app = context.applicationContext
         appContext = app
+        powered = hasExternalPower(app)
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_POWER_CONNECTED)
             addAction(Intent.ACTION_POWER_DISCONNECTED)
@@ -56,7 +62,8 @@ internal object CarPower {
 
     /** False while DiPlay follows car power and the car is off: DiPlay must not connect on its own then. */
     fun allowsAutoConnect(context: Context): Boolean =
-        !AirPlayPersistence.loadFollowCarPower(context) || hasExternalPower(context)
+        !AirPlayPersistence.loadFollowCarPower(context) ||
+            (if (appContext != null) powered else hasExternalPower(context))
 
     private fun hasExternalPower(context: Context): Boolean = runCatching {
         val battery = context.applicationContext.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
@@ -65,32 +72,32 @@ internal object CarPower {
 
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            handler.removeCallbacks(carOff)
             handler.removeCallbacks(screenOffAfterCarOff)
             when (intent.action) {
                 Intent.ACTION_POWER_DISCONNECTED -> {
-                    handler.postDelayed(carOff, OFF_GRACE_MILLIS)
+                    powered = false
+                    lastLaunch = 0L
+                    carOff(context.applicationContext)
                     handler.postDelayed(screenOffAfterCarOff, SCREEN_OFF_MILLIS)
                 }
-                Intent.ACTION_POWER_CONNECTED -> carOn(context.applicationContext)
+                Intent.ACTION_POWER_CONNECTED -> {
+                    powered = true
+                    carOn(context.applicationContext)
+                }
             }
         }
     }
 
-    private fun carIsOff(): Context? {
-        val context = appContext ?: return null
-        return context.takeIf { AirPlayPersistence.loadFollowCarPower(it) && !hasExternalPower(it) }
-    }
-
-    private val carOff = Runnable {
-        carIsOff() ?: return@Runnable
-        if (!CarPlayBackgroundSession.hasSession()) return@Runnable
+    private fun carOff(context: Context) {
+        if (!AirPlayPersistence.loadFollowCarPower(context) || !CarPlayBackgroundSession.hasSession()) return
         Log.i(TAG, "Car power is off: ending CarPlay")
-        CarPlayBackgroundSession.stop()
+        // Power may come back while the session closes, as when the engine cranks: connect again then.
+        CarPlayBackgroundSession.stop { handler.post { if (powered) carOn(context) } }
     }
 
     private val screenOffAfterCarOff = Runnable {
-        val context = carIsOff() ?: return@Runnable
+        val context = appContext ?: return@Runnable
+        if (powered || !AirPlayPersistence.loadFollowCarPower(context)) return@Runnable
         val power = context.getSystemService(PowerManager::class.java)
         if (power?.isInteractive == false) return@Runnable
         val turnedOff = screenOff?.invoke() ?: false
@@ -98,8 +105,8 @@ internal object CarPower {
     }
 
     private fun carOn(context: Context) {
-        if (!AirPlayPersistence.loadFollowCarPower(context)) return
-        // Power came back after the cranking cut, or CarPlay is already starting.
+        if (!powered || !AirPlayPersistence.loadFollowCarPower(context)) return
+        // CarPlay is already running or closing; a closing session calls this again when it is done.
         if (CarPlayBackgroundSession.hasSession()) return
         val now = SystemClock.elapsedRealtime()
         if (lastLaunch != 0L && now - lastLaunch < RELAUNCH_GAP_MILLIS) return
