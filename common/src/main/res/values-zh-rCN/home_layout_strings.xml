@@ -6,7 +6,7 @@
     <string name="settings_keep_high_performance">保持高性能模式（实验性）</string>
     <string name="settings_keep_high_performance_description">ColorOS 每次重启都会关闭高性能模式。DiPlay 会在每次开机后短暂打开电池页面并重新开启它。需要启用 DiPlay 高性能无障碍服务。手机耗电更多，发热更明显。</string>
     <string name="settings_follow_car_power">跟随车辆电源</string>
-    <string name="settings_follow_car_power_description">适用于只在车辆运行时充电的手机。断电持续 15 秒后，DiPlay 会结束 CarPlay，并在恢复供电前不会自动连接。恢复供电后，DiPlay 会打开并连接。需要启用 DiPlay 高性能无障碍服务。</string>
+    <string name="settings_follow_car_power_description">适用于只在车辆运行时充电的手机。断电持续 5 秒后，DiPlay 会结束 CarPlay，并在恢复供电前不会自动连接。10 秒后关闭屏幕。恢复供电后，DiPlay 会打开并连接。需要启用 DiPlay 高性能无障碍服务。</string>
     <string name="high_performance_keeper_label">DiPlay 高性能</string>
     <string name="high_performance_keeper_desc">每次开机后重新开启 ColorOS 高性能模式。只读取并点击电池页面。开启相应设置时，还会让 DiPlay 保持运行以跟随车辆电源。</string>
 </resources>

@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.util.Log
 
@@ -14,11 +15,13 @@ import android.util.Log
  * Treats external power as the car's ignition, for a phone that charges only while the car runs.
  *
  * When power stays off for [OFF_GRACE_MILLIS], DiPlay ends CarPlay, so the iPhone goes back to its own
- * speaker and screen, and DiPlay does not connect on its own until power returns. When power returns,
- * DiPlay opens and connects. The grace period rides out the short power cut while the engine cranks.
+ * speaker and screen, and DiPlay does not connect on its own until power returns. After
+ * [SCREEN_OFF_MILLIS] the screen turns off. When power returns, DiPlay opens and connects. The grace
+ * period rides out the short power cut while the engine cranks.
  *
  * Android does not deliver power broadcasts to manifest receivers, so a running component must
- * [attach] this. The DiPlay High performance accessibility service keeps the process running for it.
+ * [attach] this. The DiPlay High performance accessibility service keeps the process running for it,
+ * and turns the screen off through [screenOff].
  */
 internal object CarPower {
     const val EXTRA_CONNECT = "com.shihab.diplay.CONNECT_ON_CAR_POWER"
@@ -26,8 +29,12 @@ internal object CarPower {
     /** DiPlayActivity is exported. Only this process knows the token, so only its own launch can connect. */
     internal val launchToken: String = java.util.UUID.randomUUID().toString()
 
+    /** Turns the screen off. Set by the accessibility service while it runs; an app cannot do this alone. */
+    @Volatile var screenOff: (() -> Boolean)? = null
+
     private const val TAG = "DiPlayCarPower"
-    private const val OFF_GRACE_MILLIS = 15_000L
+    private const val OFF_GRACE_MILLIS = 5_000L
+    private const val SCREEN_OFF_MILLIS = 10_000L
     private const val RELAUNCH_GAP_MILLIS = 20_000L
 
     private val handler = Handler(Looper.getMainLooper())
@@ -59,19 +66,35 @@ internal object CarPower {
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             handler.removeCallbacks(carOff)
+            handler.removeCallbacks(screenOffAfterCarOff)
             when (intent.action) {
-                Intent.ACTION_POWER_DISCONNECTED -> handler.postDelayed(carOff, OFF_GRACE_MILLIS)
+                Intent.ACTION_POWER_DISCONNECTED -> {
+                    handler.postDelayed(carOff, OFF_GRACE_MILLIS)
+                    handler.postDelayed(screenOffAfterCarOff, SCREEN_OFF_MILLIS)
+                }
                 Intent.ACTION_POWER_CONNECTED -> carOn(context.applicationContext)
             }
         }
     }
 
+    private fun carIsOff(): Context? {
+        val context = appContext ?: return null
+        return context.takeIf { AirPlayPersistence.loadFollowCarPower(it) && !hasExternalPower(it) }
+    }
+
     private val carOff = Runnable {
-        val context = appContext ?: return@Runnable
-        if (!AirPlayPersistence.loadFollowCarPower(context) || hasExternalPower(context)) return@Runnable
+        carIsOff() ?: return@Runnable
         if (!CarPlayBackgroundSession.hasSession()) return@Runnable
         Log.i(TAG, "Car power is off: ending CarPlay")
         CarPlayBackgroundSession.stop()
+    }
+
+    private val screenOffAfterCarOff = Runnable {
+        val context = carIsOff() ?: return@Runnable
+        val power = context.getSystemService(PowerManager::class.java)
+        if (power?.isInteractive == false) return@Runnable
+        val turnedOff = screenOff?.invoke() ?: false
+        Log.i(TAG, if (turnedOff) "Car power is off: screen off" else "Car power is off: could not turn the screen off")
     }
 
     private fun carOn(context: Context) {

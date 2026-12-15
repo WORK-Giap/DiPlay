@@ -55,7 +55,7 @@
     <string name="settings_keep_high_performance">高パフォーマンスモードを維持（実験的機能）</string>
     <string name="settings_keep_high_performance_description">ColorOSは再起動のたびに高パフォーマンスモードをオフにします。DiPlayは起動後にバッテリー画面を一瞬開いて、再びオンにします。DiPlayの高パフォーマンス用ユーザー補助サービスが必要です。電力消費と発熱が増えます。</string>
     <string name="settings_follow_car_power">車の電源に連動</string>
-    <string name="settings_follow_car_power_description">車の走行中だけ充電されるスマートフォン向けです。電源が15秒間切れると、DiPlayはCarPlayを終了し、電源が戻るまで自動で接続しません。電源が戻るとDiPlayが開いて接続します。DiPlayの高パフォーマンス用ユーザー補助サービスが必要です。</string>
+    <string name="settings_follow_car_power_description">車の走行中だけ充電されるスマートフォン向けです。電源が5秒間切れると、DiPlayはCarPlayを終了し、電源が戻るまで自動で接続しません。10秒後には画面を消します。電源が戻るとDiPlayが開いて接続します。DiPlayの高パフォーマンス用ユーザー補助サービスが必要です。</string>
     <string name="high_performance_keeper_label">DiPlay 高パフォーマンス</string>
     <string name="high_performance_keeper_desc">起動のたびにColorOSの高パフォーマンスモードを再びオンにします。操作するのはバッテリー画面だけです。その設定がオンのときは、車の電源に連動するためDiPlayを動作させたままにします。</string>
     <string name="picture_surface_output_unavailable">この画面の互換映像出力では画質調整を使用できません。保存済みの調整値は維持されます。</string>

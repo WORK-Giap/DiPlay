@@ -6,7 +6,7 @@
     <string name="settings_keep_high_performance">Keep High performance mode on (experimental)</string>
     <string name="settings_keep_high_performance_description">ColorOS turns High performance mode off at every restart. DiPlay turns it back on after each boot by opening the Battery screen for a moment. Needs the DiPlay High performance accessibility service. The phone uses more power and gets warmer.</string>
     <string name="settings_follow_car_power">Follow car power</string>
-    <string name="settings_follow_car_power_description">For a phone that charges only while the car runs. When power stays off for 15 seconds, DiPlay ends CarPlay and does not connect on its own until power returns. When power returns, DiPlay opens and connects. Needs the DiPlay High performance accessibility service.</string>
+    <string name="settings_follow_car_power_description">For a phone that charges only while the car runs. When power stays off for 5 seconds, DiPlay ends CarPlay and does not connect on its own until power returns. After 10 seconds it turns the screen off. When power returns, DiPlay opens and connects. Needs the DiPlay High performance accessibility service.</string>
     <string name="high_performance_keeper_label">DiPlay High performance</string>
     <string name="high_performance_keeper_desc">Turns ColorOS High performance mode back on after each boot. It reads and taps only the Battery screen. It also keeps DiPlay running to follow car power when that setting is on.</string>
 </resources>

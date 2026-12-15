@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -35,6 +36,10 @@ class HighPerformanceKeeperService : AccessibilityService() {
         super.onServiceConnected()
         // The system keeps this service running, so it hosts the car power watcher too.
         CarPower.attach(this)
+        // With no screen lock set, "lock screen" only turns the display off.
+        if (Build.VERSION.SDK_INT >= 28) {
+            CarPower.screenOff = { performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) }
+        }
         handler.postDelayed(::start, START_DELAY_MILLIS)
     }
 
@@ -124,6 +129,7 @@ class HighPerformanceKeeperService : AccessibilityService() {
 
     override fun onDestroy() {
         handler.removeCallbacksAndMessages(null)
+        CarPower.screenOff = null
         super.onDestroy()
     }
 

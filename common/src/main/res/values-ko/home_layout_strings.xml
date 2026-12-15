@@ -6,7 +6,7 @@
     <string name="settings_keep_high_performance">고성능 모드 유지 (실험 기능)</string>
     <string name="settings_keep_high_performance_description">ColorOS는 재시작할 때마다 고성능 모드를 끕니다. DiPlay는 부팅 후 배터리 화면을 잠깐 열어 다시 켭니다. DiPlay 고성능 접근성 서비스가 필요합니다. 전력 소모와 발열이 늘어납니다.</string>
     <string name="settings_follow_car_power">차량 전원 따라가기</string>
-    <string name="settings_follow_car_power_description">차량이 켜져 있을 때만 충전되는 휴대폰용입니다. 전원이 15초 동안 끊기면 DiPlay가 CarPlay를 종료하고 전원이 돌아올 때까지 자동으로 연결하지 않습니다. 전원이 돌아오면 DiPlay가 열리고 연결됩니다. DiPlay 고성능 접근성 서비스가 필요합니다.</string>
+    <string name="settings_follow_car_power_description">차량이 켜져 있을 때만 충전되는 휴대폰용입니다. 전원이 5초 동안 끊기면 DiPlay가 CarPlay를 종료하고 전원이 돌아올 때까지 자동으로 연결하지 않습니다. 10초 후에는 화면을 끕니다. 전원이 돌아오면 DiPlay가 열리고 연결됩니다. DiPlay 고성능 접근성 서비스가 필요합니다.</string>
     <string name="high_performance_keeper_label">DiPlay 고성능</string>
     <string name="high_performance_keeper_desc">부팅할 때마다 ColorOS 고성능 모드를 다시 켭니다. 배터리 화면만 읽고 누릅니다. 해당 설정이 켜져 있으면 차량 전원을 따라가도록 DiPlay를 계속 실행합니다.</string>
 </resources>
