@@ -2,6 +2,7 @@ package com.shilapi.xcertplay
 
 import android.content.res.Configuration
 import com.shilapi.xcertplay.airplay.AirPlaySession
+import com.shilapi.xcertplay.airplay.CarPlayAppearance
 import java.io.File
 import java.util.concurrent.ExecutorService
 import org.junit.After
@@ -43,6 +44,7 @@ class CarPlayHostThemeDiagnosticsTest {
         commands.shutdownNow()
         (getField("teardownExecutor") as ExecutorService).shutdownNow()
         (getField("sessionLog") as SessionLogFile).close()
+        CarPlayAppearance.night = false
     }
 
     @Test fun undefinedSignalKeepsThePreviousModeAndIsRecordedWithoutASend() {
@@ -84,6 +86,13 @@ class CarPlayHostThemeDiagnosticsTest {
         verify(session, times(1)).setNightMode(false)
         verify(session, times(0)).setNightMode(true)
         assertTrue(savedLog().contains("reported=dark applied=light sessionActive=true"))
+    }
+
+    @Test fun theNextConnectionDeclaresTheModeNowAppliedEvenWithoutASession() {
+        refresh(Configuration.UI_MODE_NIGHT_NO, ThemeModeDiagnostics.Source.CALLBACK)
+        assertEquals(false, CarPlayAppearance.night)
+        refresh(Configuration.UI_MODE_NIGHT_YES, ThemeModeDiagnostics.Source.CALLBACK)
+        assertEquals(true, CarPlayAppearance.night)
     }
 
     private fun savedLog(): String {

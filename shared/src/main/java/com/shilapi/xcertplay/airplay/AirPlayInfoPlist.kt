@@ -23,16 +23,20 @@ object AirPlayInfoPlist {
     private const val TRANSFER_TAKE = 1
     private const val PRIORITY_NICE_TO_HAVE = 100
     private const val CONSTRAINT_ANYTIME = 100
+    private const val APPEARANCE_MODE_LIGHT = 0
+    private const val APPEARANCE_MODE_DARK = 1
+    private const val APPEARANCE_SETTING_AUTOMATIC = 0
 
     /** Discovery and /info must describe the same receiver capabilities. */
     fun features(config: AirPlayConfig): Long =
         if (config.disableAudioOutput) CARPLAY_FEATURES_NO_AUDIO else CARPLAY_FEATURES
 
-    fun build(config: AirPlayConfig): Map<String, Any?> {
+    /** [night] is the mode the displays start in; `setNightMode` changes it during the session. */
+    fun build(config: AirPlayConfig, night: Boolean = false): Map<String, Any?> {
         val displays = arrayListOf<Any?>(
-            displayEntry(config.main, STREAM_TYPE_MAIN_SCREEN, MAIN_UUID),
+            displayEntry(config.main, STREAM_TYPE_MAIN_SCREEN, MAIN_UUID, night),
         )
-        config.cluster?.let { displays.add(displayEntry(it, STREAM_TYPE_ALT_SCREEN, ALT_UUID)) }
+        config.cluster?.let { displays.add(displayEntry(it, STREAM_TYPE_ALT_SCREEN, ALT_UUID, night)) }
 
         val info = linkedMapOf<String, Any?>(
             "sourceVersion" to config.sourceVersion,
@@ -193,7 +197,7 @@ object AirPlayInfoPlist {
         ),
     )
 
-    private fun displayEntry(display: AirPlayDisplayConfig, type: Int, uuid: String): Map<String, Any?> {
+    private fun displayEntry(display: AirPlayDisplayConfig, type: Int, uuid: String, night: Boolean): Map<String, Any?> {
         val widthPhysical = AirPlayDisplaySettings.sanitizeReportedPhysicalMm(
             display.widthPhysicalMm ?: AirPlayDisplaySettings.DEFAULT_WIDTH_PHYSICAL_MM,
         )
@@ -204,6 +208,7 @@ object AirPlayInfoPlist {
                 ).toInt(),
         )
         val fps = AirPlayDisplaySettings.sanitizeFps(display.fps)
+        val appearanceMode = if (night) APPEARANCE_MODE_DARK else APPEARANCE_MODE_LIGHT
 
         val entry = linkedMapOf<String, Any?>(
             "uuid" to uuid,
@@ -215,11 +220,12 @@ object AirPlayInfoPlist {
             "heightPhysical" to heightPhysical,
             "features" to (display.features ?: (DISPLAY_FEATURE_HIGH_FIDELITY_TOUCH or DISPLAY_FEATURE_KNOBS)),
             "primaryInputDevice" to display.primaryInputDevice,
-            // Declare automatic UI/map appearance before runtime setNightMode commands.
-            "uiAppearanceMode" to 0,
-            "uiAppearanceSetting" to 0,
-            "mapAppearanceMode" to 0,
-            "mapAppearanceSetting" to 0,
+            // The mode is the starting state, not "automatic": with 0 the iPhone starts in day mode, and a setNightMode
+            // command that arrives while CarPlay starts can be lost. Night then kept the light wallpaper all session.
+            "uiAppearanceMode" to appearanceMode,
+            "uiAppearanceSetting" to APPEARANCE_SETTING_AUTOMATIC,
+            "mapAppearanceMode" to appearanceMode,
+            "mapAppearanceSetting" to APPEARANCE_SETTING_AUTOMATIC,
         )
 
         // Several areas let the car move CarPlay between them (another dock edge, the head unit's split

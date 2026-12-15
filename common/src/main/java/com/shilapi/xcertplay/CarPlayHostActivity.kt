@@ -88,6 +88,7 @@ import com.shilapi.xcertplay.airplay.CarPlayUiScale
 import com.shilapi.xcertplay.airplay.AirPlayDisplayConfig
 import com.shilapi.xcertplay.airplay.AirPlayIdentity
 import com.shilapi.xcertplay.airplay.AirPlayIcon
+import com.shilapi.xcertplay.airplay.CarPlayAppearance
 import com.shilapi.xcertplay.airplay.CarPlayClusterDisplay
 import com.shilapi.xcertplay.airplay.AirPlaySafeArea
 import com.shilapi.xcertplay.airplay.AirPlaySession
@@ -603,6 +604,10 @@ open class CarPlayHostActivity : ComponentActivity() {
             .resources
     }
     private var darkMode = false
+        set(value) {
+            field = value
+            CarPlayAppearance.night = value
+        }
     private var appNight = true
     private var hostAppearanceResumed = false
     private var callPopupSessionReady = false
