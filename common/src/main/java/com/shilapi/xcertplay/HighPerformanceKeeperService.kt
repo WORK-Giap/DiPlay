@@ -33,6 +33,8 @@ class HighPerformanceKeeperService : AccessibilityService() {
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        // The system keeps this service running, so it hosts the car power watcher too.
+        CarPower.attach(this)
         handler.postDelayed(::start, START_DELAY_MILLIS)
     }
 

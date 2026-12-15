@@ -391,6 +391,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         // before showing anything, so the cluster is not left on DiPlay's last frame.
         GeelyClusterProjection.releaseStale(applicationContext)
         PhoneAudioRoute.attach(applicationContext)
+        CarPower.attach(applicationContext)
         WindowCompat.setDecorFitsSystemWindows(window, false)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
@@ -417,13 +418,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         render()
         scheduleAutomaticVehicleValidation()
         handleWirelessRecovery()
-        if (consumeBluetoothAutoConnectIntent(intent)) {
-            if (initialLaunch) {
-                initialLaunch = false
-                startCarHotspotOnLaunch()
-            }
-            handler.post { connect(true) }
-        }
+        handleAutoConnectIntent(intent)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (page != "home") navigateBack()
@@ -444,13 +439,24 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         automaticVehicleValidationStarted = false
         scheduleAutomaticVehicleValidation()
         handleWirelessRecovery()
-        if (consumeBluetoothAutoConnectIntent(intent)) {
-            if (initialLaunch) {
-                initialLaunch = false
-                startCarHotspotOnLaunch()
-            }
-            handler.post { connect(true) }
+        handleAutoConnectIntent(intent)
+    }
+    /** Connects for the iPhone's Bluetooth wake-up or for car power, when the intent carries this process's token. */
+    private fun handleAutoConnectIntent(intent: Intent) {
+        val bluetooth = consumeBluetoothAutoConnectIntent(intent)
+        val carPower = consumeCarPowerIntent(intent)
+        if (!bluetooth && !carPower) return
+        if (initialLaunch) {
+            initialLaunch = false
+            startCarHotspotOnLaunch()
         }
+        handler.post { connect(if (bluetooth) true else DiPlayPreferences.autoConnectWireless(this)) }
+    }
+    private fun consumeCarPowerIntent(intent: Intent): Boolean {
+        val requested = intent.getStringExtra(CarPower.EXTRA_CONNECT) == CarPower.launchToken
+        intent.removeExtra(CarPower.EXTRA_CONNECT)
+        return requested && AirPlayPersistence.loadFollowCarPower(this) && setupError == null &&
+            !CarPlayBackgroundSession.hasSession()
     }
     private fun consumeBluetoothAutoConnectIntent(intent: Intent): Boolean {
         val requested = intent.getStringExtra(PhoneBluetoothReceiver.EXTRA_AUTO_CONNECT) == PhoneBluetoothReceiver.launchToken
@@ -550,7 +556,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         if (initialLaunch) {
             initialLaunch = false
             startCarHotspotOnLaunch()
-            if (setupError == null && !CarPlayBackgroundSession.hasSession() &&
+            if (setupError == null && !CarPlayBackgroundSession.hasSession() && CarPower.allowsAutoConnect(this) &&
                 DiPlayPreferences.autoConnect(this) && requestedPage(intent) == null && page != "setup") {
                 handler.post { connect(DiPlayPreferences.autoConnectWireless(this)) }
             }
@@ -1804,6 +1810,12 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                     AirPlayPersistence.loadWirelessHotspotMode(this) == WirelessHotspotMode.MANUAL },
                 permissions = { listOf(CarHotspotSetup.Permission.BOOT_LAUNCH) }) {
                 AirPlayPersistence.saveAutoStartOnBoot(this, it)
+            }
+            toggle(card, getString(R.string.settings_follow_car_power),
+                getString(R.string.settings_follow_car_power_description),
+                AirPlayPersistence.loadFollowCarPower(this)) {
+                AirPlayPersistence.saveFollowCarPower(this, it)
+                if (it && !HighPerformanceKeeperService.isEnabled(this)) UsbAutoConfirmService.openSettings(this)
             }
             val autoConfirmActive = UsbPermissionSetup.Permission.ACCESSIBILITY.granted(this)
             toggle(
