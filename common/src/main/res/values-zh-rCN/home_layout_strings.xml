@@ -1,8 +1,11 @@
 <resources>
     <string name="settings_force_full_settings">强制使用完整设置页面布局</string>
     <string name="settings_force_full_settings_hint">仅在横向使用含分类侧栏的完整设置页面布局，纵向恢复自动适配。不影响主屏幕或 CarPlay。</string>
-    <string name="settings_lock_landscape">锁定横屏</string>
-    <string name="settings_lock_landscape_description">即使屏幕竖放或自动旋转已关闭，也让 DiPlay 和 CarPlay 保持横屏。屏幕旋转时 CarPlay 可能会重新连接。</string>
+    <string name="settings_screen_orientation">屏幕方向</string>
+    <string name="settings_screen_orientation_landscape">横屏</string>
+    <string name="settings_screen_orientation_portrait">竖屏</string>
+    <string name="settings_screen_orientation_sensor">跟随传感器</string>
+    <string name="settings_screen_orientation_description">选择横屏或竖屏后，即使旋转屏幕或自动旋转已关闭，DiPlay 和 CarPlay 也会保持该方向。选择“跟随传感器”时，CarPlay 会随屏幕旋转。屏幕旋转时 CarPlay 可能会重新连接。</string>
     <string name="settings_keep_high_performance">保持高性能模式（实验性）</string>
     <string name="settings_keep_high_performance_description">ColorOS 每次重启都会关闭高性能模式。DiPlay 会在每次开机后短暂打开电池页面并重新开启它。需要启用 DiPlay 高性能无障碍服务。手机耗电更多，发热更明显。</string>
     <string name="settings_follow_car_power">跟随车辆电源</string>

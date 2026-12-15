@@ -1,8 +1,11 @@
 <resources>
     <string name="settings_force_full_settings">Завжди повний макет налаштувань</string>
     <string name="settings_force_full_settings_hint">Повний макет налаштувань із бічною панеллю лише в альбомній орієнтації, у портретній використовується автоматичний макет. Не змінює головний екран або CarPlay.</string>
-    <string name="settings_lock_landscape">Зафіксувати альбомну орієнтацію</string>
-    <string name="settings_lock_landscape_description">DiPlay і CarPlay залишаються в альбомній орієнтації, навіть якщо екран стоїть вертикально або автоповорот вимкнено. Під час повороту екрана CarPlay може перепідключитися.</string>
+    <string name="settings_screen_orientation">Орієнтація екрана</string>
+    <string name="settings_screen_orientation_landscape">Альбомна</string>
+    <string name="settings_screen_orientation_portrait">Книжкова</string>
+    <string name="settings_screen_orientation_sensor">За датчиком</string>
+    <string name="settings_screen_orientation_description">У режимах «Альбомна» і «Книжкова» DiPlay і CarPlay залишаються в цій орієнтації, навіть якщо екран повернути або автоповорот вимкнено. У режимі «За датчиком» CarPlay повертається разом з екраном. Під час повороту екрана CarPlay може перепідключитися.</string>
     <string name="settings_keep_high_performance">Тримати режим високої продуктивності (експериментально)</string>
     <string name="settings_keep_high_performance_description">ColorOS вимикає режим високої продуктивності після кожного перезапуску. DiPlay знову вмикає його після завантаження, ненадовго відкриваючи екран батареї. Потрібна служба спеціальних можливостей DiPlay для високої продуктивності. Телефон витрачає більше енергії та сильніше нагрівається.</string>
     <string name="settings_follow_car_power">Стежити за живленням авто</string>

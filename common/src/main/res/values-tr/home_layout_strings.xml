@@ -1,8 +1,11 @@
 <resources>
     <string name="settings_force_full_settings">Tam Ayarlar düzenini zorla</string>
     <string name="settings_force_full_settings_hint">Yatay modda kategori kenar çubuğu olan tam Ayarlar düzenini, dikey modda ise otomatik düzeni kullanır. Ana ekranı veya CarPlay\'i değiştirmez.</string>
-    <string name="settings_lock_landscape">Yatay modda kilitle</string>
-    <string name="settings_lock_landscape_description">Ekran dik dursa veya otomatik döndürme kapalı olsa bile DiPlay ve CarPlay\'i yatay modda tutar. Ekran döndüğünde CarPlay yeniden bağlanabilir.</string>
+    <string name="settings_screen_orientation">Ekran yönü</string>
+    <string name="settings_screen_orientation_landscape">Yatay</string>
+    <string name="settings_screen_orientation_portrait">Dikey</string>
+    <string name="settings_screen_orientation_sensor">Sensöre göre</string>
+    <string name="settings_screen_orientation_description">Yatay veya Dikey seçildiğinde, ekran döndürülse ya da otomatik döndürme kapalı olsa bile DiPlay ve CarPlay bu yönde kalır. “Sensöre göre” seçeneğinde CarPlay ekranla birlikte döner. Ekran döndüğünde CarPlay yeniden bağlanabilir.</string>
     <string name="settings_keep_high_performance">Yüksek performans modunu açık tut (deneysel)</string>
     <string name="settings_keep_high_performance_description">ColorOS her yeniden başlatmada yüksek performans modunu kapatır. DiPlay her açılıştan sonra Pil ekranını kısa süre açarak modu yeniden açar. DiPlay yüksek performans erişilebilirlik hizmeti gerekir. Telefon daha fazla güç harcar ve daha çok ısınır.</string>
     <string name="settings_follow_car_power">Araç gücünü takip et</string>

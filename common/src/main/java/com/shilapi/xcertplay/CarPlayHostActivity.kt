@@ -855,7 +855,7 @@ open class CarPlayHostActivity : ComponentActivity() {
             forwarded = true
             return
         }
-        LandscapeLock.apply(this)
+        ScreenOrientationLock.apply(this)
         val bluetoothState = IntentFilter(BluetoothAdapter.ACTION_STATE_CHANGED)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(bluetoothOnReceiver, bluetoothState, Context.RECEIVER_NOT_EXPORTED)
@@ -1205,7 +1205,7 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!forwarded) LandscapeLock.apply(this)
+        if (!forwarded) ScreenOrientationLock.apply(this)
         WheelKeyService.restoreIfNeeded(this)
         hostAppearanceResumed = true
         updateCallPopupGuard()

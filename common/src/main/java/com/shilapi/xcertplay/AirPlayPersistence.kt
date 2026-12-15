@@ -128,6 +128,8 @@ object AirPlayPersistence {
     private const val KEY_MAIN_DISPLAY_DISABLE_SAFE_AREA = "main_display_disable_safe_area"
     private const val KEY_BLACK_CORNER_RADIUS = "black_corner_radius_dp"
     private const val KEY_ADAPT_PIP_RESOLUTION = "adapt_pip_resolution"
+    private const val KEY_SCREEN_ORIENTATION = "screen_orientation"
+    // The older "Lock landscape" switch, still read while no screen orientation has been saved.
     private const val KEY_LOCK_LANDSCAPE = "lock_landscape"
     private const val KEY_KEEP_HIGH_PERFORMANCE = "keep_high_performance"
     private const val KEY_FOLLOW_CAR_POWER = "follow_car_power"
@@ -1029,11 +1031,18 @@ object AirPlayPersistence {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ADAPT_PIP_RESOLUTION, enabled).apply()
     }
 
-    fun loadLockLandscape(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LOCK_LANDSCAPE, false)
+    fun loadScreenOrientation(context: Context): ScreenOrientationLock.Choice {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        ScreenOrientationLock.Choice.fromKey(prefs.getString(KEY_SCREEN_ORIENTATION, null))?.let { return it }
+        return if (prefs.getBoolean(KEY_LOCK_LANDSCAPE, false)) ScreenOrientationLock.Choice.LANDSCAPE
+        else ScreenOrientationLock.Choice.SENSOR
+    }
 
-    fun saveLockLandscape(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_LOCK_LANDSCAPE, enabled).apply()
+    fun saveScreenOrientation(context: Context, choice: ScreenOrientationLock.Choice) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putString(KEY_SCREEN_ORIENTATION, choice.key)
+            .remove(KEY_LOCK_LANDSCAPE)
+            .apply()
     }
 
     fun loadKeepHighPerformance(context: Context): Boolean =

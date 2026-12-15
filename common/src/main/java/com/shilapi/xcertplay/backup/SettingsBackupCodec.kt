@@ -40,7 +40,8 @@ object SettingsBackupCodec {
         "temporary_system_bars",
         "harman_fullscreen", "carplay_same_task", "safe_area_draw_outside", "main_display_disable_safe_area",
         "black_corner_radius_dp",
-        "adapt_pip_resolution", "lock_landscape", "keep_high_performance", "follow_car_power", "auto_start_on_boot", "bt_suspend_during_carplay", "hide_byd_call_popup",
+        // lock_landscape is the older key of screen_orientation, still read when that one is missing.
+        "adapt_pip_resolution", "screen_orientation", "lock_landscape", "keep_high_performance", "follow_car_power", "auto_start_on_boot", "bt_suspend_during_carplay", "hide_byd_call_popup",
         "launcher_bubble", "launcher_bubble_size",
         "bt_suspend_delay_seconds", "location_reporting_enabled", "external_controller", "usb_charging_current",
     )

@@ -2,8 +2,11 @@
 <resources>
     <string name="settings_force_full_settings">Forza il layout completo delle Impostazioni</string>
     <string name="settings_force_full_settings_hint">Usa il layout completo delle Impostazioni con una barra laterale delle categorie in orizzontale e il layout automatico in verticale. Non modifica la schermata Home né CarPlay.</string>
-    <string name="settings_lock_landscape">Blocca in orizzontale</string>
-    <string name="settings_lock_landscape_description">Mantiene DiPlay e CarPlay in orizzontale, anche quando lo schermo è in verticale o la rotazione automatica è disattivata. CarPlay può riconnettersi quando lo schermo ruota.</string>
+    <string name="settings_screen_orientation">Orientamento dello schermo</string>
+    <string name="settings_screen_orientation_landscape">Orizzontale</string>
+    <string name="settings_screen_orientation_portrait">Verticale</string>
+    <string name="settings_screen_orientation_sensor">Segui il sensore</string>
+    <string name="settings_screen_orientation_description">Con Orizzontale o Verticale, DiPlay e CarPlay restano in quell’orientamento, anche quando lo schermo ruota o la rotazione automatica è disattivata. Con «Segui il sensore», CarPlay ruota con lo schermo. CarPlay può riconnettersi quando lo schermo ruota.</string>
     <string name="settings_keep_high_performance">Mantieni attiva la modalità prestazioni elevate (sperimentale)</string>
     <string name="settings_keep_high_performance_description">ColorOS disattiva la modalità prestazioni elevate a ogni riavvio. DiPlay la riattiva dopo ogni avvio aprendo per un attimo la schermata Batteria. Richiede il servizio di accessibilità prestazioni elevate di DiPlay. Il telefono consuma più energia e si scalda di più.</string>
     <string name="settings_follow_car_power">Segui l’alimentazione dell’auto</string>

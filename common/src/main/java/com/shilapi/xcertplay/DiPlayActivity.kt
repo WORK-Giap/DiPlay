@@ -375,7 +375,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        LandscapeLock.apply(this)
+        ScreenOrientationLock.apply(this)
         // Back on the home page finishes this activity while the session runs on, so the icon lands here.
         if (savedInstanceState == null && isLauncherIntent(intent) && CarPlayBackgroundSession.hasSession()) {
             openProjection(); finish(); return
@@ -533,7 +533,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     override fun onResume() {
         super.onResume()
-        LandscapeLock.apply(this)
+        ScreenOrientationLock.apply(this)
         WheelKeyService.restoreIfNeeded(this)
         applyFullscreenMode()
         // Returning from another activity can bring the head unit's own density back.
@@ -1939,11 +1939,7 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             )
             frameRateControl(card)
             carPlayDockControl(card)
-            toggle(card, getString(R.string.settings_lock_landscape),
-                getString(R.string.settings_lock_landscape_description), LandscapeLock.enabled(this)) {
-                AirPlayPersistence.saveLockLandscape(this, it)
-                LandscapeLock.apply(this)
-            }
+            screenOrientationControl(card)
             addSystemBarControls(
                 hideTopBar = AirPlayPersistence.loadHideTopBar(this),
                 hideBottomBar = AirPlayPersistence.loadHideBottomBar(this),
@@ -5703,6 +5699,25 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
 
     // The CarPlay menu's slider also saves the steps between 30 and 60 fps. Such a rate is listed as it is, so the
     // row shows the rate in use and 30 or 60 can still be chosen from it.
+    private fun screenOrientationControl(card: LinearLayout) {
+        val choices = ScreenOrientationLock.Choice.entries
+        val labels = choices.map {
+            getString(when (it) {
+                ScreenOrientationLock.Choice.LANDSCAPE -> R.string.settings_screen_orientation_landscape
+                ScreenOrientationLock.Choice.PORTRAIT -> R.string.settings_screen_orientation_portrait
+                ScreenOrientationLock.Choice.SENSOR -> R.string.settings_screen_orientation_sensor
+            })
+        }
+        // The Settings screen turns at once; CarPlay turns when it is shown again.
+        choice(card, getString(R.string.settings_screen_orientation), labels,
+            choices.indexOf(ScreenOrientationLock.choice(this)), reconnects = false) {
+            AirPlayPersistence.saveScreenOrientation(this, choices[it])
+            ScreenOrientationLock.apply(this)
+        }
+        card.addView(label(getString(R.string.settings_screen_orientation_description), 14, MUTED)
+            .apply { setPadding(0, 0, 0, dp(18)) })
+    }
+
     private fun frameRateControl(parent: LinearLayout) {
         val current = AirPlayPersistence.loadFps(this)
         val rates = listOf(30, current, 60).distinct()
