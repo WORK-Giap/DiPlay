@@ -1977,6 +1977,14 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
                 SidePanelSettings.setEnabled(this, it)
                 markReconnectNeeded()
             }
+            if (HighPerformanceKeeperService.isColorOsBattery(this)) {
+                toggle(card, getString(R.string.settings_keep_high_performance),
+                    getString(R.string.settings_keep_high_performance_description),
+                    AirPlayPersistence.loadKeepHighPerformance(this)) {
+                    AirPlayPersistence.saveKeepHighPerformance(this, it)
+                    if (it && !HighPerformanceKeeperService.isEnabled(this)) UsbAutoConfirmService.openSettings(this)
+                }
+            }
             if (CarPlayRotation.enabled(this)) {
                 val pictures = CarPlayRotation.Picture.entries
                 choice(card, getString(R.string.carplay_rotation_picture), listOf(

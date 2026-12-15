@@ -3,4 +3,8 @@
     <string name="settings_force_full_settings_hint">가로 모드에서는 카테고리 사이드바가 있는 전체 설정 레이아웃을 사용하고, 세로 모드에서는 레이아웃을 자동으로 선택합니다. 홈 화면이나 CarPlay에는 영향을 주지 않습니다.</string>
     <string name="settings_lock_landscape">가로 모드 고정</string>
     <string name="settings_lock_landscape_description">화면이 세로로 놓여 있거나 자동 회전이 꺼져 있어도 DiPlay와 CarPlay를 가로 모드로 유지합니다. 화면이 회전하면 CarPlay가 다시 연결될 수 있습니다.</string>
+    <string name="settings_keep_high_performance">고성능 모드 유지 (실험 기능)</string>
+    <string name="settings_keep_high_performance_description">ColorOS는 재시작할 때마다 고성능 모드를 끕니다. DiPlay는 부팅 후 배터리 화면을 잠깐 열어 다시 켭니다. DiPlay 고성능 접근성 서비스가 필요합니다. 전력 소모와 발열이 늘어납니다.</string>
+    <string name="high_performance_keeper_label">DiPlay 고성능</string>
+    <string name="high_performance_keeper_desc">부팅할 때마다 ColorOS 고성능 모드를 다시 켭니다. 배터리 화면만 읽고 누릅니다.</string>
 </resources>

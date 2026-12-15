@@ -3,4 +3,8 @@
     <string name="settings_force_full_settings_hint">僅在橫向使用含分類側欄的完整設定頁佈局，直向恢復自動適配。不影響主畫面或 CarPlay。</string>
     <string name="settings_lock_landscape">鎖定橫向</string>
     <string name="settings_lock_landscape_description">即使螢幕直放或自動旋轉已關閉，也讓 DiPlay 和 CarPlay 保持橫向。螢幕旋轉時 CarPlay 可能會重新連線。</string>
+    <string name="settings_keep_high_performance">保持高效能模式（實驗性）</string>
+    <string name="settings_keep_high_performance_description">ColorOS 每次重新啟動都會關閉高效能模式。DiPlay 會在每次開機後短暫開啟電池頁面並重新開啟它。需要啟用 DiPlay 高效能無障礙服務。手機耗電更多，發熱更明顯。</string>
+    <string name="high_performance_keeper_label">DiPlay 高效能</string>
+    <string name="high_performance_keeper_desc">每次開機後重新開啟 ColorOS 高效能模式。只讀取並點擊電池頁面。</string>
 </resources>

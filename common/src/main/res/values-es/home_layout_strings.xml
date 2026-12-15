@@ -3,4 +3,8 @@
     <string name="settings_force_full_settings_hint">Usa el diseño completo de Ajustes con barra lateral solo en horizontal, con adaptación automática en vertical. No cambia el inicio ni CarPlay.</string>
     <string name="settings_lock_landscape">Bloquear en horizontal</string>
     <string name="settings_lock_landscape_description">Mantiene DiPlay y CarPlay en horizontal, aunque la pantalla esté en vertical o la rotación automática esté desactivada. CarPlay puede volver a conectarse cuando gira la pantalla.</string>
+    <string name="settings_keep_high_performance">Mantener el modo de alto rendimiento (experimental)</string>
+    <string name="settings_keep_high_performance_description">ColorOS desactiva el modo de alto rendimiento en cada reinicio. DiPlay lo vuelve a activar tras cada arranque abriendo un momento la pantalla de Batería. Requiere el servicio de accesibilidad de alto rendimiento de DiPlay. El teléfono consume más energía y se calienta más.</string>
+    <string name="high_performance_keeper_label">DiPlay Alto rendimiento</string>
+    <string name="high_performance_keeper_desc">Vuelve a activar el modo de alto rendimiento de ColorOS tras cada arranque. Solo lee y toca la pantalla de Batería.</string>
 </resources>

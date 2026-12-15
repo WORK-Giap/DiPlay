@@ -52,6 +52,10 @@
     <string name="settings_force_full_settings_hint">横画面ではカテゴリのサイドバーを備えたフルサイズの設定画面を使い、縦画面では自動レイアウトにします。ホーム画面とCarPlayは変更されません。</string>
     <string name="settings_lock_landscape">横向きに固定</string>
     <string name="settings_lock_landscape_description">画面が縦向きのときや自動回転がオフのときも、DiPlayとCarPlayを横向きに保ちます。画面が回転するとCarPlayが再接続されることがあります。</string>
+    <string name="settings_keep_high_performance">高パフォーマンスモードを維持（実験的機能）</string>
+    <string name="settings_keep_high_performance_description">ColorOSは再起動のたびに高パフォーマンスモードをオフにします。DiPlayは起動後にバッテリー画面を一瞬開いて、再びオンにします。DiPlayの高パフォーマンス用ユーザー補助サービスが必要です。電力消費と発熱が増えます。</string>
+    <string name="high_performance_keeper_label">DiPlay 高パフォーマンス</string>
+    <string name="high_performance_keeper_desc">起動のたびにColorOSの高パフォーマンスモードを再びオンにします。操作するのはバッテリー画面だけです。</string>
     <string name="picture_surface_output_unavailable">この画面の互換映像出力では画質調整を使用できません。保存済みの調整値は維持されます。</string>
     <string name="hotspot_join_title">ホットスポットへの自動接続（実験的機能）</string>
     <string name="hotspot_join_description">Android 13以降と5 GHz専用の車載ホットスポットを使う一部のファームウェア向け修復機能です。「確認」ではホットスポットを変更せず、復旧用の非公開バックアップを作成します。localhost:5555の許可済みローカルADBが必要です。TLSワイヤレスデバッグのペアリングには対応していません。</string>

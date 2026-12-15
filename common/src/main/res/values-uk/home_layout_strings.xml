@@ -3,4 +3,8 @@
     <string name="settings_force_full_settings_hint">Повний макет налаштувань із бічною панеллю лише в альбомній орієнтації, у портретній використовується автоматичний макет. Не змінює головний екран або CarPlay.</string>
     <string name="settings_lock_landscape">Зафіксувати альбомну орієнтацію</string>
     <string name="settings_lock_landscape_description">DiPlay і CarPlay залишаються в альбомній орієнтації, навіть якщо екран стоїть вертикально або автоповорот вимкнено. Під час повороту екрана CarPlay може перепідключитися.</string>
+    <string name="settings_keep_high_performance">Тримати режим високої продуктивності (експериментально)</string>
+    <string name="settings_keep_high_performance_description">ColorOS вимикає режим високої продуктивності після кожного перезапуску. DiPlay знову вмикає його після завантаження, ненадовго відкриваючи екран батареї. Потрібна служба спеціальних можливостей DiPlay для високої продуктивності. Телефон витрачає більше енергії та сильніше нагрівається.</string>
+    <string name="high_performance_keeper_label">DiPlay Висока продуктивність</string>
+    <string name="high_performance_keeper_desc">Знову вмикає режим високої продуктивності ColorOS після кожного завантаження. Читає й натискає лише екран батареї.</string>
 </resources>
