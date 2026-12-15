@@ -7,7 +7,7 @@
     <string name="settings_screen_orientation_sensor">센서 따르기</string>
     <string name="settings_screen_orientation_description">가로 또는 세로를 선택하면 화면을 돌리거나 자동 회전이 꺼져 있어도 DiPlay와 CarPlay가 그 방향을 유지합니다. ‘센서 따르기’에서는 CarPlay가 화면과 함께 회전합니다. 화면이 회전하면 CarPlay가 다시 연결될 수 있습니다.</string>
     <string name="settings_large_portrait_dock">세로 화면에서 큰 도크</string>
-    <string name="settings_large_portrait_dock_description">세로 화면에서 아래쪽 CarPlay 도크의 왼쪽 부분(홈, 시계, 앱)을 약 1.4배 크게 표시합니다. 신호와 배터리는 표시되지 않으며, 공간을 만들기 위해 위쪽 CarPlay가 조금 눌려 보입니다. 즉시 적용됩니다. 도크가 운전석 쪽에 있거나 부드러운 영상 또는 직접 영상 출력을 사용할 때는 작동하지 않습니다.</string>
+    <string name="settings_large_portrait_dock_description">세로 화면에서 아래쪽 CarPlay 도크를 약 1.6배 크게 표시합니다. 왼쪽에는 홈, 가운데에는 앱, 오른쪽에는 시계, 신호, 배터리가 표시됩니다. 공간을 만들기 위해 위쪽 CarPlay가 조금 눌려 보입니다. 즉시 적용됩니다. 도크가 운전석 쪽에 있거나 부드러운 영상 또는 직접 영상 출력을 사용할 때는 작동하지 않습니다.</string>
     <string name="settings_keep_high_performance">고성능 모드 유지 (실험 기능)</string>
     <string name="settings_keep_high_performance_description">ColorOS는 재시작할 때마다 고성능 모드를 끕니다. DiPlay는 부팅 후 배터리 화면을 잠깐 열어 다시 켭니다. DiPlay 고성능 접근성 서비스가 필요합니다. 전력 소모와 발열이 늘어납니다.</string>
     <string name="settings_follow_car_power">차량 전원 따라가기</string>

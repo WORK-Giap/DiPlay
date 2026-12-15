@@ -607,6 +607,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         set(value) {
             field = value
             CarPlayAppearance.night = value
+            dockMagnifier?.night = value
         }
     private var appNight = true
     private var hostAppearanceResumed = false
@@ -2048,6 +2049,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         // Under the corner overlay, which rounds the screen's corners over the enlarged dock too.
         dockMagnifier = CarPlayDockMagnifier(this, video).also { magnifier ->
             magnifier.visibility = View.GONE
+            magnifier.night = darkMode
             root.addView(magnifier, FrameLayout.LayoutParams(-1, -1))
         }
         blackCornerOverlay = CarPlayBlackCornerOverlay(this).also { overlay ->

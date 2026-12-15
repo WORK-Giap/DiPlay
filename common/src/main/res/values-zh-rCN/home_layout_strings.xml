@@ -7,7 +7,7 @@
     <string name="settings_screen_orientation_sensor">跟随传感器</string>
     <string name="settings_screen_orientation_description">选择横屏或竖屏后，即使旋转屏幕或自动旋转已关闭，DiPlay 和 CarPlay 也会保持该方向。选择“跟随传感器”时，CarPlay 会随屏幕旋转。屏幕旋转时 CarPlay 可能会重新连接。</string>
     <string name="settings_large_portrait_dock">竖屏时放大程序栏</string>
-    <string name="settings_large_portrait_dock_description">在竖屏上，DiPlay 将底部 CarPlay 程序栏的左侧部分（主屏幕按钮、时钟和应用）放大约 1.4 倍显示。不显示信号和电池，上方的 CarPlay 会略微压缩以腾出空间。立即生效。程序栏在驾驶员一侧，或开启“流畅视频”或“直接视频输出”时不可用。</string>
+    <string name="settings_large_portrait_dock_description">在竖屏上，DiPlay 将底部的 CarPlay 程序栏放大约 1.6 倍显示：左侧是主屏幕按钮，中间是应用，右侧是时钟、信号和电池。上方的 CarPlay 会略微压缩以腾出空间。立即生效。程序栏在驾驶员一侧，或开启“流畅视频”或“直接视频输出”时不可用。</string>
     <string name="settings_keep_high_performance">保持高性能模式（实验性）</string>
     <string name="settings_keep_high_performance_description">ColorOS 每次重启都会关闭高性能模式。DiPlay 会在每次开机后短暂打开电池页面并重新开启它。需要启用 DiPlay 高性能无障碍服务。手机耗电更多，发热更明显。</string>
     <string name="settings_follow_car_power">跟随车辆电源</string>

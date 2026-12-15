@@ -56,7 +56,7 @@
     <string name="settings_screen_orientation_sensor">センサーに従う</string>
     <string name="settings_screen_orientation_description">横向きまたは縦向きを選ぶと、画面を回転させたときや自動回転がオフのときも、DiPlayとCarPlayをその向きに保ちます。「センサーに従う」では、CarPlayが画面と一緒に回転します。画面が回転するとCarPlayが再接続されることがあります。</string>
     <string name="settings_large_portrait_dock">縦画面で大きなDock</string>
-    <string name="settings_large_portrait_dock_description">縦画面で、CarPlayの下側のDockの左部分（ホーム、時計、アプリ）を約1.4倍に拡大して表示します。電波とバッテリーは表示されず、上のCarPlayは場所を空けるために少し縦に縮みます。すぐに反映されます。Dockが運転席側のとき、「映像を滑らかにする」または「映像の直接出力」がオンのときは使えません。</string>
+    <string name="settings_large_portrait_dock_description">縦画面で、CarPlayの下側のDockを約1.6倍に拡大して表示します。左にホーム、中央にアプリ、右に時計・電波・バッテリーが並びます。上のCarPlayは場所を空けるために少し縦に縮みます。すぐに反映されます。Dockが運転席側のとき、「映像を滑らかにする」または「映像の直接出力」がオンのときは使えません。</string>
     <string name="settings_keep_high_performance">高パフォーマンスモードを維持（実験的機能）</string>
     <string name="settings_keep_high_performance_description">ColorOSは再起動のたびに高パフォーマンスモードをオフにします。DiPlayは起動後にバッテリー画面を一瞬開いて、再びオンにします。DiPlayの高パフォーマンス用ユーザー補助サービスが必要です。電力消費と発熱が増えます。</string>
     <string name="settings_follow_car_power">車の電源に連動</string>
