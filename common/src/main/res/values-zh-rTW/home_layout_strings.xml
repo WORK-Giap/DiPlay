@@ -6,6 +6,8 @@
     <string name="settings_screen_orientation_portrait">直向</string>
     <string name="settings_screen_orientation_sensor">跟隨感應器</string>
     <string name="settings_screen_orientation_description">選擇橫向或直向後，即使旋轉螢幕或自動旋轉已關閉，DiPlay 和 CarPlay 也會保持該方向。選擇「跟隨感應器」時，CarPlay 會隨螢幕旋轉。螢幕旋轉時 CarPlay 可能會重新連線。</string>
+    <string name="settings_large_portrait_dock">直向時放大程式列</string>
+    <string name="settings_large_portrait_dock_description">在直向螢幕上，DiPlay 會將底部 CarPlay 程式列的左側部分（主畫面按鈕、時鐘和應用程式）放大約 1.4 倍顯示。不顯示訊號和電池，上方的 CarPlay 會稍微壓縮以騰出空間。立即生效。程式列在駕駛側，或開啟「流暢影片」或「直接影片輸出」時無法使用。</string>
     <string name="settings_keep_high_performance">保持高效能模式（實驗性）</string>
     <string name="settings_keep_high_performance_description">ColorOS 每次重新啟動都會關閉高效能模式。DiPlay 會在每次開機後短暫開啟電池頁面並重新開啟它。需要啟用 DiPlay 高效能無障礙服務。手機耗電更多，發熱更明顯。</string>
     <string name="settings_follow_car_power">跟隨車輛電源</string>

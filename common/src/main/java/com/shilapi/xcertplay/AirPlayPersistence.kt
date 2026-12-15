@@ -128,6 +128,7 @@ object AirPlayPersistence {
     private const val KEY_MAIN_DISPLAY_DISABLE_SAFE_AREA = "main_display_disable_safe_area"
     private const val KEY_BLACK_CORNER_RADIUS = "black_corner_radius_dp"
     private const val KEY_ADAPT_PIP_RESOLUTION = "adapt_pip_resolution"
+    private const val KEY_LARGE_PORTRAIT_DOCK = "large_portrait_dock"
     private const val KEY_SCREEN_ORIENTATION = "screen_orientation"
     // The older "Lock landscape" switch, still read while no screen orientation has been saved.
     private const val KEY_LOCK_LANDSCAPE = "lock_landscape"
@@ -1029,6 +1030,14 @@ object AirPlayPersistence {
 
     fun saveAdaptPipResolution(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ADAPT_PIP_RESOLUTION, enabled).apply()
+    }
+
+    /** Whether DiPlay enlarges CarPlay's dock at the bottom of a portrait screen ([CarPlayLargeDock]). */
+    fun loadLargePortraitDock(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_LARGE_PORTRAIT_DOCK, false)
+
+    fun saveLargePortraitDock(context: Context, enabled: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_LARGE_PORTRAIT_DOCK, enabled).apply()
     }
 
     fun loadScreenOrientation(context: Context): ScreenOrientationLock.Choice {

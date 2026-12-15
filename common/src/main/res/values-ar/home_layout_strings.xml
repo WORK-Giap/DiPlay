@@ -6,6 +6,8 @@
     <string name="settings_screen_orientation_portrait">عمودي</string>
     <string name="settings_screen_orientation_sensor">حسب المستشعر</string>
     <string name="settings_screen_orientation_description">مع «أفقي» أو «عمودي» يبقى DiPlay وCarPlay على هذا الاتجاه، حتى عند تدوير الشاشة أو عندما يكون التدوير التلقائي متوقفًا. مع «حسب المستشعر» يدور CarPlay مع الشاشة. قد يعيد CarPlay الاتصال عند تدوير الشاشة.</string>
+    <string name="settings_large_portrait_dock">شريط تطبيقات أكبر في الوضع العمودي</string>
+    <string name="settings_large_portrait_dock_description">على الشاشة العمودية، يعرض DiPlay الجزء الأيسر من شريط تطبيقات CarPlay في الأسفل أكبر بنحو 1.4 مرة: زر الشاشة الرئيسية والساعة والتطبيقات. لا تظهر الإشارة والبطارية، ويُضغط CarPlay فوقه قليلًا لإفساح المكان. يُطبَّق فورًا. لا يعمل مع «جهة السائق» أو «فيديو سلس» أو «إخراج الفيديو المباشر».</string>
     <string name="settings_keep_high_performance">إبقاء وضع الأداء العالي قيد التشغيل (تجريبي)</string>
     <string name="settings_keep_high_performance_description">يوقف ColorOS وضع الأداء العالي عند كل إعادة تشغيل. يعيد DiPlay تشغيله بعد كل إقلاع بفتح شاشة البطارية للحظة. يتطلب خدمة إمكانية الوصول للأداء العالي في DiPlay. يستهلك الهاتف طاقة أكبر ويسخن أكثر.</string>
     <string name="settings_follow_car_power">اتباع طاقة السيارة</string>

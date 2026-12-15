@@ -1939,6 +1939,10 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             )
             frameRateControl(card)
             carPlayDockControl(card)
+            toggle(card, getString(R.string.settings_large_portrait_dock), getString(R.string.settings_large_portrait_dock_description),
+                AirPlayPersistence.loadLargePortraitDock(this)) {
+                AirPlayPersistence.saveLargePortraitDock(this, it)
+            }
             screenOrientationControl(card)
             addSystemBarControls(
                 hideTopBar = AirPlayPersistence.loadHideTopBar(this),
@@ -5697,8 +5701,6 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
         })
     }
 
-    // The CarPlay menu's slider also saves the steps between 30 and 60 fps. Such a rate is listed as it is, so the
-    // row shows the rate in use and 30 or 60 can still be chosen from it.
     private fun screenOrientationControl(card: LinearLayout) {
         val choices = ScreenOrientationLock.Choice.entries
         val labels = choices.map {
@@ -5718,6 +5720,8 @@ class DiPlayActivity : ComponentActivity(), AppAppearanceOwner {
             .apply { setPadding(0, 0, 0, dp(18)) })
     }
 
+    // The CarPlay menu's slider also saves the steps between 30 and 60 fps. Such a rate is listed as it is, so the
+    // row shows the rate in use and 30 or 60 can still be chosen from it.
     private fun frameRateControl(parent: LinearLayout) {
         val current = AirPlayPersistence.loadFps(this)
         val rates = listOf(30, current, 60).distinct()

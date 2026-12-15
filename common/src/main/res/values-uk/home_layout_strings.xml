@@ -6,6 +6,8 @@
     <string name="settings_screen_orientation_portrait">Книжкова</string>
     <string name="settings_screen_orientation_sensor">За датчиком</string>
     <string name="settings_screen_orientation_description">У режимах «Альбомна» і «Книжкова» DiPlay і CarPlay залишаються в цій орієнтації, навіть якщо екран повернути або автоповорот вимкнено. У режимі «За датчиком» CarPlay повертається разом з екраном. Під час повороту екрана CarPlay може перепідключитися.</string>
+    <string name="settings_large_portrait_dock">Велика панель у книжковій орієнтації</string>
+    <string name="settings_large_portrait_dock_description">На книжковому екрані DiPlay показує ліву частину панелі програм CarPlay унизу приблизно в 1,4 раза більшою: «Додому», годинник і програми. Сигнал і батарея не показуються, а CarPlay над панеллю трохи стискається, щоб звільнити місце. Діє одразу. Не працює, якщо панель з боку водія, а також із «Плавним відео» чи «Прямим виводом відео».</string>
     <string name="settings_keep_high_performance">Тримати режим високої продуктивності (експериментально)</string>
     <string name="settings_keep_high_performance_description">ColorOS вимикає режим високої продуктивності після кожного перезапуску. DiPlay знову вмикає його після завантаження, ненадовго відкриваючи екран батареї. Потрібна служба спеціальних можливостей DiPlay для високої продуктивності. Телефон витрачає більше енергії та сильніше нагрівається.</string>
     <string name="settings_follow_car_power">Стежити за живленням авто</string>

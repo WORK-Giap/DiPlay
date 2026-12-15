@@ -79,6 +79,7 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.shilapi.xcertplay.adb.LocalAdb
 import com.shilapi.xcertplay.airplay.CarPlayMediaButton
 import com.shilapi.xcertplay.airplay.AirPlayConfig
+import com.shilapi.xcertplay.airplay.AirPlayInfoPlist
 import com.shilapi.xcertplay.airplay.AirPlayDisplaySettings
 import com.shilapi.xcertplay.airplay.AirPlayPhysicalSizeBasis
 import com.shilapi.xcertplay.airplay.AirPlayPhysicalSizeMm
@@ -330,6 +331,9 @@ open class CarPlayHostActivity : ComponentActivity() {
     // The full-window viewport stays independent of the letterboxed SurfaceView dimensions.
     private var videoView: View? = null
     private var blackCornerOverlay: CarPlayBlackCornerOverlay? = null
+    // The enlarged dock of a portrait screen (CarPlayLargeDock), drawn from the TextureView; none with a SurfaceView.
+    private var dockMagnifier: CarPlayDockMagnifier? = null
+    private var largePortraitDock = false
     private var pendingIphoneCornerMask: Pair<AirPlaySession, Pair<ByteArray, Int>>? = null
     private var iphoneCornerMaskDecodeGeneration = 0
 
@@ -518,6 +522,8 @@ open class CarPlayHostActivity : ComponentActivity() {
     private var pendingDisplaySize: DisplaySize? = null
     private var sessionDisplay: CarPlaySessionDisplay? = null
     private var touchOutsideContent = false
+    // The touch began on the enlarged dock, so its points are moved to the part of the picture the dock shows.
+    private var touchOnLargeDock = false
     private var displayScalePercent = 100
     private var displayScaleTenths = CarPlayDisplayScale.DEFAULT_TENTHS
     private var uiScalePercent = CarPlayUiScale.DEFAULT
@@ -926,6 +932,7 @@ open class CarPlayHostActivity : ComponentActivity() {
 
     private fun loadPersistedSettings() {
         carPlayDock = CarPlayDock.load(this)
+        largePortraitDock = AirPlayPersistence.loadLargePortraitDock(this)
         carPlayNightMode = AirPlayPersistence.loadCarPlayNightMode(this)
         ambientLightThreshold = AirPlayPersistence.loadAmbientLightThreshold(this)
         ambientDelaySeconds = AirPlayPersistence.loadAmbientDelaySeconds(this)
@@ -1244,6 +1251,9 @@ open class CarPlayHostActivity : ComponentActivity() {
         // The settings screen returns here with FLAG_ACTIVITY_REORDER_TO_FRONT, so this screen is
         // resumed, not recreated: refresh what that screen can change before it is used again.
         if (!menuOpen) loadConnectionSettings()
+        // That screen can also turn the enlarged dock on or off, or move CarPlay's dock live.
+        largePortraitDock = AirPlayPersistence.loadLargePortraitDock(this)
+        videoView?.let { updateVideoLayout(it.width, it.height) }
         locationPermissionAvailable = hasFineLocationPermission()
         if (locationReportingEnabled && !locationPermissionAvailable && !menuOpen) {
             requestLocationPermission()
@@ -2011,6 +2021,7 @@ open class CarPlayHostActivity : ComponentActivity() {
         currentSurfaceTexture = null
         fallbackVideoView = null
         fallbackVideoBounds = null
+        dockMagnifier = null
         sessionLog?.append("Activity destroyed")
         sessionLog?.close()
         sessionLog = null
@@ -2029,6 +2040,11 @@ open class CarPlayHostActivity : ComponentActivity() {
             setOnTouchListener { view, event -> onHostTouch(view, event) }
         }
         root.addView(video, FrameLayout.LayoutParams(-1, -1))
+        // Under the corner overlay, which rounds the screen's corners over the enlarged dock too.
+        dockMagnifier = CarPlayDockMagnifier(this, video).also { magnifier ->
+            magnifier.visibility = View.GONE
+            root.addView(magnifier, FrameLayout.LayoutParams(-1, -1))
+        }
         blackCornerOverlay = CarPlayBlackCornerOverlay(this).also { overlay ->
             overlay.radiusDp = localCornerRadius()
             root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
@@ -4127,6 +4143,8 @@ open class CarPlayHostActivity : ComponentActivity() {
             ) {
                 areas.use(target)
                 CarPlayDock.save(this, next)
+                // The enlarged dock follows the dock to the bottom and leaves with it.
+                videoView?.let { updateVideoLayout(it.width, it.height) }
             }
         }
         section.addView(
@@ -5955,7 +5973,28 @@ open class CarPlayHostActivity : ComponentActivity() {
 
 
 
-    private fun contentRect(viewWidth: Int, viewHeight: Int): CarPlayVideoLayout {
+    /** Where the canvas is drawn: squeezed above the enlarged dock while it is shown, else [plainContentRect]. */
+    private fun contentRect(viewWidth: Int, viewHeight: Int): CarPlayVideoLayout =
+        largeDockLayout(viewWidth, viewHeight)?.content ?: plainContentRect(viewWidth, viewHeight)
+
+    /**
+     * The enlarged dock's layout ([CarPlayLargeDock]) when it is on and CarPlay fills a portrait canvas with its
+     * dock at the bottom or left to the iPhone (which puts it at the bottom of a portrait screen), else null. It
+     * needs the TextureView, the only video view another view can draw again.
+     */
+    private fun largeDockLayout(viewWidth: Int, viewHeight: Int): CarPlayLargeDock.Layout? {
+        if (!largePortraitDock || fallbackVideoView != null || viewWidth <= 0 || viewHeight <= 0) return null
+        val display = sessionDisplay ?: return null
+        display.viewAreas?.let { areas ->
+            val area = areas.areas[areas.current]
+            if (areas.kindOf(areas.current) != CarPlayViewAreas.Kind.FULL_SCREEN ||
+                area.width != display.width || area.height != display.height ||
+                area.dockEdge == AirPlayInfoPlist.DOCK_EDGE_DRIVER_SIDE) return null
+        }
+        return CarPlayLargeDock.layout(plainContentRect(viewWidth, viewHeight), display.width, display.height)
+    }
+
+    private fun plainContentRect(viewWidth: Int, viewHeight: Int): CarPlayVideoLayout {
         val display = sessionDisplay ?: return CarPlayVideoLayout(0f, 0f, viewWidth.toFloat(), viewHeight.toFloat())
         // In the head unit's split screen, or on a turning screen's square canvas, CarPlay draws in part of
         // the canvas; that area fills the window and the rest falls outside it. Video and touches both
@@ -5975,9 +6014,13 @@ open class CarPlayHostActivity : ComponentActivity() {
     private fun updateVideoLayout(viewWidth: Int, viewHeight: Int) {
         val view = videoView ?: return
         if (viewWidth <= 0 || viewHeight <= 0) return
-        val content = contentRect(viewWidth, viewHeight)
-        blackCornerOverlay?.setContentBounds(RectF(content.left, content.top,
-            content.left + content.width, content.top + content.height))
+        val largeDock = largeDockLayout(viewWidth, viewHeight)
+        val content = largeDock?.content ?: plainContentRect(viewWidth, viewHeight)
+        // The squeezed canvas and the enlarged dock below it fill the plain canvas's place together.
+        val outline = if (largeDock == null) content else plainContentRect(viewWidth, viewHeight)
+        blackCornerOverlay?.setContentBounds(RectF(outline.left, outline.top,
+            outline.left + outline.width, outline.top + outline.height))
+        dockMagnifier?.show(largeDock)
         val fallback = fallbackVideoView
         if (fallback != null) {
             val bounds = CarPlaySurfaceBounds.from(content)
@@ -6581,7 +6624,8 @@ open class CarPlayHostActivity : ComponentActivity() {
 
         val content = contentRect(view.width, view.height)
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
-            touchOutsideContent = !content.contains(event.x, event.y)
+            touchOnLargeDock = dockMagnifier?.bandContains(event.x, event.y) == true
+            touchOutsideContent = !touchOnLargeDock && !content.contains(event.x, event.y)
         }
         if (touchOutsideContent) {
             // Ignore the entire touch sequence when it starts in a letterbox bar.
@@ -6590,7 +6634,18 @@ open class CarPlayHostActivity : ComponentActivity() {
             }
             return true
         }
-        if (gestureFingerCount > 0 && holdTouch(event, content)) return true
+        // A touch that began on the enlarged dock goes to the part of the picture the dock shows, all of it.
+        val onDock = if (touchOnLargeDock) dockMagnifier?.toPicture(event) else null
+        try {
+            sendHostTouch(onDock ?: event, content)
+        } finally {
+            onDock?.recycle()
+        }
+        return true
+    }
+
+    private fun sendHostTouch(event: MotionEvent, content: CarPlayVideoLayout) {
+        if (gestureFingerCount > 0 && holdTouch(event, content)) return
         flushHeldTouch()
         val contacts = CarPlayTouchMapper.contacts(event, content)
         val queued = controller?.sendTouch(contacts) ?: false
@@ -6606,7 +6661,6 @@ open class CarPlayHostActivity : ComponentActivity() {
                     "pointer=${event.getPointerId(event.actionIndex)} pointers=${event.pointerCount} queued=$queued",
             )
         }
-        return true
     }
 
     /** Releases every finger on the iPhone, and drops a touch that has not reached it yet. */

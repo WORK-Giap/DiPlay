@@ -6,6 +6,8 @@
     <string name="settings_screen_orientation_portrait">Dikey</string>
     <string name="settings_screen_orientation_sensor">Sensöre göre</string>
     <string name="settings_screen_orientation_description">Yatay veya Dikey seçildiğinde, ekran döndürülse ya da otomatik döndürme kapalı olsa bile DiPlay ve CarPlay bu yönde kalır. “Sensöre göre” seçeneğinde CarPlay ekranla birlikte döner. Ekran döndüğünde CarPlay yeniden bağlanabilir.</string>
+    <string name="settings_large_portrait_dock">Dikeyde büyük dock</string>
+    <string name="settings_large_portrait_dock_description">Dikey ekranda DiPlay, alttaki CarPlay dock\'unun sol kısmını yaklaşık 1,4 kat büyük gösterir: Ana ekran, saat ve uygulamalar. Sinyal ve pil gösterilmez; yer açmak için üstteki CarPlay biraz sıkıştırılır. Hemen uygulanır. Dock sürücü tarafındayken, Akıcı video veya Doğrudan video çıkışı ile çalışmaz.</string>
     <string name="settings_keep_high_performance">Yüksek performans modunu açık tut (deneysel)</string>
     <string name="settings_keep_high_performance_description">ColorOS her yeniden başlatmada yüksek performans modunu kapatır. DiPlay her açılıştan sonra Pil ekranını kısa süre açarak modu yeniden açar. DiPlay yüksek performans erişilebilirlik hizmeti gerekir. Telefon daha fazla güç harcar ve daha çok ısınır.</string>
     <string name="settings_follow_car_power">Araç gücünü takip et</string>

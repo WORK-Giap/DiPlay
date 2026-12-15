@@ -7,6 +7,8 @@
     <string name="settings_screen_orientation_portrait">Verticale</string>
     <string name="settings_screen_orientation_sensor">Segui il sensore</string>
     <string name="settings_screen_orientation_description">Con Orizzontale o Verticale, DiPlay e CarPlay restano in quell’orientamento, anche quando lo schermo ruota o la rotazione automatica è disattivata. Con «Segui il sensore», CarPlay ruota con lo schermo. CarPlay può riconnettersi quando lo schermo ruota.</string>
+    <string name="settings_large_portrait_dock">Dock grande in verticale</string>
+    <string name="settings_large_portrait_dock_description">Su uno schermo verticale, DiPlay mostra la parte sinistra del dock di CarPlay in basso circa 1,4 volte più grande: Home, orologio e app. Segnale e batteria non vengono mostrati e CarPlay sopra viene schiacciato un po’ per fare spazio. Si applica subito. Non con il dock sul lato guidatore, Video fluido o Uscita video diretta.</string>
     <string name="settings_keep_high_performance">Mantieni attiva la modalità prestazioni elevate (sperimentale)</string>
     <string name="settings_keep_high_performance_description">ColorOS disattiva la modalità prestazioni elevate a ogni riavvio. DiPlay la riattiva dopo ogni avvio aprendo per un attimo la schermata Batteria. Richiede il servizio di accessibilità prestazioni elevate di DiPlay. Il telefono consuma più energia e si scalda di più.</string>
     <string name="settings_follow_car_power">Segui l’alimentazione dell’auto</string>
